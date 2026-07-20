@@ -1,0 +1,11 @@
+# env
+.env
+.env.local
+.env*.local
+
+# vercel
+.vercel
+
+# misc
+.DS_Store
+Thumbs.db

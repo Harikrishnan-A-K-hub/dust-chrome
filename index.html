@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUST &amp; CHROME — Outlaws of Two Eras</title>
+  <meta name="description" content="A fan tribute to Red Dead Redemption 2 and Cyberpunk 2077 — where the frontier meets the neon skyline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌵</text></svg>">
+</head>
+<body>
+
+  <!-- ambience overlays -->
+  <div class="overlay grain" aria-hidden="true"></div>
+  <div class="overlay scanlines" aria-hidden="true"></div>
+  <div class="overlay vignette" aria-hidden="true"></div>
+
+  <!-- custom cursor -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ══════════════ NAV ══════════════ -->
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#hero" data-hover>
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="30" height="30"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="M12 26 L20 11 L28 26 Z" fill="var(--acc-2)"/></svg>
+      </span>
+      <span class="logo-text">DUST<span class="amp">&amp;</span>CHROME</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#worlds" data-hover>Worlds</a>
+      <a href="#legends" data-hover>Legends</a>
+      <a href="#gallery" data-hover>Gallery</a>
+      <a href="#dispatch" data-hover>Dispatch</a>
+    </nav>
+
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" data-hover aria-label="Switch theme" title="Switch era">
+        <span class="tt-icon tt-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+        </span>
+        <span class="tt-thumb" aria-hidden="true"></span>
+        <span class="tt-icon tt-bolt" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path d="M13 2 L5 14 h5 L10 22 L19 9 h-5.5 Z" fill="currentColor"/></svg>
+        </span>
+      </button>
+      <button class="nav-burger" id="navBurger" data-hover aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-scene" id="heroScene" aria-hidden="true">
+      <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop class="sky-s1" offset="0"/>
+            <stop class="sky-s2" offset="0.55"/>
+            <stop class="sky-s3" offset="1"/>
+          </linearGradient>
+          <radialGradient id="orbGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop class="orb-g1" offset="0"/>
+            <stop class="orb-g2" offset="1"/>
+          </radialGradient>
+          <radialGradient id="cityGlow" cx="0.5" cy="0.75" r="0.6">
+            <stop offset="0" stop-color="#ff2e88" stop-opacity="0.45"/>
+            <stop offset="0.5" stop-color="#00e5ff" stop-opacity="0.18"/>
+            <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="14"/>
+          </filter>
+        </defs>
+
+        <!-- sky -->
+        <rect class="sky" x="0" y="0" width="1600" height="900" fill="url(#skyGrad)"/>
+
+        <!-- stars (night) -->
+        <g class="stars">
+          <circle cx="120" cy="90" r="1.6"/><circle cx="240" cy="160" r="1.1"/><circle cx="345" cy="70" r="1.4" class="tw"/>
+          <circle cx="430" cy="210" r="1.0"/><circle cx="520" cy="120" r="1.7" class="tw2"/><circle cx="605" cy="55" r="1.2"/>
+          <circle cx="700" cy="180" r="1.0" class="tw"/><circle cx="790" cy="95" r="1.5"/><circle cx="880" cy="220" r="1.1"/>
+          <circle cx="960" cy="60" r="1.3" class="tw2"/><circle cx="1040" cy="150" r="1.0"/><circle cx="1130" cy="85" r="1.6" class="tw"/>
+          <circle cx="1230" cy="190" r="1.1"/><circle cx="1320" cy="60" r="1.4"/><circle cx="1420" cy="140" r="1.2" class="tw2"/>
+          <circle cx="1510" cy="90" r="1.5"/><circle cx="80" cy="260" r="1.0" class="tw2"/><circle cx="200" cy="330" r="1.2"/>
+          <circle cx="330" cy="290" r="1.0" class="tw"/><circle cx="475" cy="345" r="1.3"/><circle cx="640" cy="300" r="1.0"/>
+          <circle cx="820" cy="330" r="1.2" class="tw2"/><circle cx="1010" cy="290" r="1.0"/><circle cx="1180" cy="320" r="1.3" class="tw"/>
+          <circle cx="1350" cy="280" r="1.0"/><circle cx="1480" cy="330" r="1.2"/><circle cx="60" cy="170" r="1.3" class="tw"/>
+          <circle cx="900" cy="140" r="1.0"/><circle cx="1560" cy="200" r="1.1" class="tw2"/><circle cx="560" cy="250" r="1.0"/>
+        </g>
+
+        <!-- sun / moon -->
+        <g class="orb-group">
+          <circle class="orb-halo" cx="1150" cy="560" r="230" fill="url(#orbGlow)"/>
+          <circle class="orb" cx="1150" cy="560" r="118"/>
+        </g>
+
+        <!-- distant city -->
+        <ellipse class="city-haze" cx="1160" cy="640" rx="420" ry="110" fill="url(#cityGlow)"/>
+        <g class="city">
+          <rect x="870" y="560" width="26" height="90"/><rect x="902" y="588" width="20" height="62"/>
+          <rect x="928" y="540" width="30" height="110"/><rect x="964" y="575" width="18" height="75"/>
+          <rect x="988" y="520" width="24" height="130"/><rect x="1018" y="556" width="34" height="94"/>
+          <rect x="1058" y="498" width="22" height="152"/><rect x="1086" y="540" width="28" height="110"/>
+          <rect x="1120" y="470" width="34" height="180"/><rect x="1160" y="516" width="22" height="134"/>
+          <rect x="1188" y="490" width="30" height="160"/><rect x="1224" y="548" width="24" height="102"/>
+          <rect x="1254" y="512" width="28" height="138"/><rect x="1288" y="560" width="20" height="90"/>
+          <rect x="1314" y="532" width="26" height="118"/><rect x="1346" y="572" width="22" height="78"/>
+          <rect x="1374" y="550" width="28" height="100"/><rect x="1408" y="586" width="20" height="64"/>
+          <rect x="1434" y="566" width="24" height="84"/><rect x="1464" y="596" width="26" height="54"/>
+          <line class="antenna" x1="1137" y1="470" x2="1137" y2="432"/>
+          <line class="antenna" x1="1071" y1="498" x2="1071" y2="466"/>
+        </g>
+        <g class="city-lights">
+          <rect x="1126" y="486" width="4" height="6" fill="#00e5ff"/><rect x="1136" y="504" width="4" height="6" fill="#ff2e88"/>
+          <rect x="1144" y="530" width="4" height="6" fill="#f5e942"/><rect x="1128" y="556" width="4" height="6" fill="#00e5ff"/>
+          <rect x="1064" y="516" width="4" height="5" fill="#ff2e88"/><rect x="1070" y="548" width="4" height="5" fill="#00e5ff"/>
+          <rect x="994" y="536" width="4" height="5" fill="#f5e942"/><rect x="1000" y="566" width="4" height="5" fill="#00e5ff"/>
+          <rect x="1194" y="508" width="4" height="6" fill="#00e5ff"/><rect x="1204" y="538" width="4" height="6" fill="#ff2e88"/>
+          <rect x="1260" y="528" width="4" height="5" fill="#f5e942"/><rect x="1268" y="558" width="4" height="5" fill="#00e5ff"/>
+          <rect x="936" y="556" width="4" height="5" fill="#ff2e88"/><rect x="1320" y="548" width="4" height="5" fill="#00e5ff"/>
+          <rect x="1380" y="566" width="4" height="5" fill="#f5e942"/><rect x="876" y="578" width="4" height="5" fill="#00e5ff"/>
+          <circle class="blink" cx="1137" cy="428" r="3" fill="#ff2e88"/>
+          <circle class="blink b2" cx="1071" cy="462" r="2.5" fill="#00e5ff"/>
+        </g>
+
+        <!-- birds (frontier) / ships (night) -->
+        <g class="birds" stroke-linecap="round" fill="none">
+          <path d="M300 200 q9,-12 18,0 q9,-12 18,0"/>
+          <path d="M370 240 q7,-10 14,0 q7,-10 14,0"/>
+          <path d="M260 265 q6,-8 12,0 q6,-8 12,0"/>
+        </g>
+        <g class="ships">
+          <g class="ship s1"><rect x="0" y="0" width="30" height="7" rx="3.5" fill="#0e1430"/><circle cx="29" cy="3.5" r="2" fill="#00e5ff"/><circle cx="2" cy="3.5" r="1.5" fill="#ff2e88"/></g>
+          <g class="ship s2"><rect x="0" y="0" width="24" height="6" rx="3" fill="#0e1430"/><circle cx="23" cy="3" r="1.8" fill="#f5e942"/><circle cx="1.5" cy="3" r="1.2" fill="#ff2e88"/></g>
+          <g class="ship s3"><rect x="0" y="0" width="20" height="5" rx="2.5" fill="#0e1430"/><circle cx="19" cy="2.5" r="1.5" fill="#00e5ff"/></g>
+        </g>
+
+        <!-- landscape layers -->
+        <g class="plx" data-depth="0.12">
+          <path class="layer1" d="M0,900 L0,700 L70,700 L95,652 L215,652 L240,700 L360,700 L385,668 L470,668 L495,700 L620,700 L645,676 L730,676 L760,712 L900,724 L1600,724 L1600,900 Z"/>
+        </g>
+        <g class="plx" data-depth="0.24">
+          <path class="layer2" d="M0,900 L0,796 C90,788 170,766 250,742 C330,718 390,700 450,694 C520,687 560,700 640,722 C740,750 830,778 960,798 C1140,824 1360,836 1600,842 L1600,900 Z"/>
+        </g>
+
+        <!-- foreground ridge + horseman -->
+        <g class="plx" data-depth="0.38">
+          <path class="layer3" d="M0,900 L0,826 C110,808 230,772 340,724 C400,698 440,672 462,656 C474,648 486,645 500,645 L612,645 C630,645 646,650 664,662 C740,712 850,764 980,806 C1160,860 1380,878 1600,886 L1600,900 Z"/>
+
+          <g class="horseman" transform="translate(462,462) scale(0.9)">
+            <!-- horse -->
+            <g class="sil">
+              <ellipse cx="85" cy="128" rx="54" ry="27"/>
+              <circle cx="130" cy="120" r="19"/>
+              <circle cx="36" cy="124" r="21"/>
+              <path d="M118,112 L144,66 L164,74 L140,126 Z"/>
+              <path d="M142,58 L182,72 L178,86 L146,90 Z"/>
+              <path d="M148,58 l7,-13 l6,12 Z"/>
+              <rect x="138" y="136" width="8" height="68" rx="3"/>
+              <rect x="116" y="140" width="8" height="64" rx="3"/>
+              <rect x="28" y="138" width="9" height="66" rx="3"/>
+              <rect x="52" y="142" width="8" height="62" rx="3"/>
+              <path d="M20,110 C4,128 0,154 8,176 C13,152 18,134 30,118 Z"/>
+            </g>
+            <!-- rider -->
+            <g class="sil">
+              <path d="M76,68 Q78,56 90,54 L100,56 Q108,60 107,70 L104,100 L78,100 Z"/>
+              <circle cx="93" cy="44" r="10"/>
+              <rect x="72" y="34" width="42" height="5" rx="2.5"/>
+              <path d="M83,34 C85,20 101,20 103,34 Z"/>
+              <path d="M82,100 L84,142 L96,142 L97,136 L90,132 L93,100 Z"/>
+              <rect x="83" y="138" width="17" height="7" rx="3"/>
+              <path d="M100,62 L118,82 L113,90 L95,72 Z"/>
+            </g>
+            <path class="rein" d="M116,84 Q136,94 150,80" fill="none" stroke-width="2.5"/>
+          </g>
+
+          <!-- cacti -->
+          <g class="cactus" transform="translate(1180,742) scale(1.05)">
+            <rect x="26" y="14" width="17" height="88" rx="8"/>
+            <rect x="4" y="36" width="13" height="34" rx="6"/>
+            <rect x="4" y="60" width="30" height="11" rx="5"/>
+            <rect x="50" y="26" width="13" height="40" rx="6"/>
+            <rect x="36" y="56" width="24" height="11" rx="5"/>
+          </g>
+          <g class="cactus" transform="translate(240,800) scale(0.7)">
+            <rect x="26" y="14" width="17" height="88" rx="8"/>
+            <rect x="4" y="42" width="13" height="30" rx="6"/>
+            <rect x="4" y="62" width="30" height="11" rx="5"/>
+          </g>
+        </g>
+
+        <!-- drifting dust / fog -->
+        <ellipse class="dust d1" cx="400" cy="810" rx="340" ry="46" filter="url(#soft)"/>
+        <ellipse class="dust d2" cx="1200" cy="850" rx="420" ry="52" filter="url(#soft)"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">A TRIBUTE TO TWO OPEN WORLDS</p>
+      <h1 class="hero-title glitch reveal" data-text="DUST & CHROME">DUST <span class="amp">&amp;</span> CHROME</h1>
+      <p class="hero-sub reveal">Where the frontier meets the neon skyline. One saddle, one cyberdeck,<br class="bp-desktop"> one community for outlaws and netrunners alike.</p>
+      <div class="hero-cta reveal">
+        <a href="#worlds" class="btn btn-primary magnetic" data-hover><span>Explore the Worlds</span></a>
+        <a href="#dispatch" class="btn btn-ghost magnetic" data-hover><span>Read the Dispatch</span></a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat reveal"><span class="stat-num" data-count="2">0</span><span class="stat-label">Worlds, One Site</span></div>
+      <div class="stat reveal"><span class="stat-num" data-count="220">0</span><span class="stat-label">Hours of Story</span></div>
+      <div class="stat reveal"><span class="stat-num" data-count="1899">0</span><span class="stat-label">The Frontier Falls</span></div>
+      <div class="stat reveal"><span class="stat-num" data-count="2077">0</span><span class="stat-label">Night City Rises</span></div>
+    </div>
+
+    <a href="#worlds" class="scroll-hint" data-hover aria-label="Scroll down">
+      <span class="scroll-line"></span>
+    </a>
+  </section>
+
+  <!-- ══════════════ TWO WORLDS ══════════════ -->
+  <section class="worlds" id="worlds">
+    <div class="section-head reveal">
+      <p class="section-eyebrow">CHOOSE YOUR ERA</p>
+      <h2 class="section-title">Two Worlds<span class="dot">.</span> One Heart<span class="dot">.</span></h2>
+    </div>
+
+    <div class="worlds-split">
+      <article class="world-panel panel-frontier reveal" data-hover>
+        <svg class="panel-bg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="wfSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#31170e"/><stop offset="0.6" stop-color="#8a3d1c"/><stop offset="1" stop-color="#d8813a"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="900" fill="url(#wfSky)"/>
+          <circle cx="470" cy="470" r="120" fill="#ffc061" opacity="0.95"/>
+          <circle cx="470" cy="470" r="190" fill="#ffb84d" opacity="0.18"/>
+          <path d="M0,900 L0,560 L90,560 L120,500 L250,500 L280,560 L420,560 L450,530 L560,530 L590,560 L800,560 L800,900 Z" fill="#57281440"/>
+          <path d="M0,900 L0,640 C120,632 240,600 340,570 C440,540 540,560 640,600 C700,624 760,636 800,640 L800,900 Z" fill="#3f1d0e"/>
+          <path d="M0,900 L0,760 C160,740 320,700 480,720 C600,736 720,764 800,776 L800,900 Z" fill="#200e06"/>
+          <g fill="#200e06">
+            <rect x="600" y="600" width="15" height="80" rx="7"/>
+            <rect x="580" y="620" width="11" height="28" rx="5"/><rect x="580" y="638" width="26" height="10" rx="5"/>
+            <rect x="622" y="612" width="11" height="34" rx="5"/><rect x="612" y="636" width="21" height="10" rx="5"/>
+          </g>
+          <g stroke="#200e06" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85">
+            <path d="M170 300 q10,-13 20,0 q10,-13 20,0"/>
+            <path d="M240 340 q8,-10 16,0 q8,-10 16,0"/>
+          </g>
+        </svg>
+        <div class="panel-scrim" aria-hidden="true"></div>
+        <div class="panel-content">
+          <span class="panel-year">1899</span>
+          <h3 class="panel-title">The Frontier</h3>
+          <p class="panel-text">The age of outlaws is dying, and the world doesn't care who it buries. Ride with the gang through mud, blood and honor — where every camp story matters and every choice weighs on your soul.</p>
+          <ul class="panel-list">
+            <li>Honor system that remembers</li>
+            <li>Hunting, camps &amp; horseback everything</li>
+            <li>A wilderness that breathes</li>
+          </ul>
+          <span class="panel-tag">RED DEAD REDEMPTION 2</span>
+        </div>
+      </article>
+
+      <article class="world-panel panel-night reveal" data-hover>
+        <svg class="panel-bg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="wnSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#05060f"/><stop offset="0.65" stop-color="#0c1230"/><stop offset="1" stop-color="#1b1440"/>
+            </linearGradient>
+            <linearGradient id="wnGrid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff2e88" stop-opacity="0"/><stop offset="1" stop-color="#ff2e88" stop-opacity="0.55"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="900" fill="url(#wnSky)"/>
+          <g fill="#e8ecf8" opacity="0.7">
+            <circle cx="90" cy="80" r="1.4"/><circle cx="220" cy="140" r="1.1"/><circle cx="360" cy="60" r="1.5"/>
+            <circle cx="500" cy="120" r="1.1"/><circle cx="640" cy="70" r="1.4"/><circle cx="730" cy="160" r="1.1"/>
+            <circle cx="160" cy="220" r="1.0"/><circle cx="430" cy="200" r="1.2"/><circle cx="690" cy="240" r="1.0"/>
+          </g>
+          <g fill="#0a0e22">
+            <rect x="40" y="360" width="70" height="340"/><rect x="130" y="300" width="90" height="400"/>
+            <rect x="240" y="400" width="60" height="300"/><rect x="320" y="260" width="100" height="440"/>
+            <rect x="440" y="350" width="70" height="350"/><rect x="530" y="300" width="90" height="400"/>
+            <rect x="640" y="380" width="80" height="320"/><rect x="736" y="330" width="64" height="370"/>
+          </g>
+          <g>
+            <rect x="150" y="330" width="8" height="10" fill="#00e5ff"/><rect x="170" y="360" width="8" height="10" fill="#ff2e88"/>
+            <rect x="190" y="400" width="8" height="10" fill="#f5e942"/><rect x="150" y="440" width="8" height="10" fill="#ff2e88"/>
+            <rect x="345" y="290" width="9" height="11" fill="#00e5ff"/><rect x="370" y="330" width="9" height="11" fill="#f5e942"/>
+            <rect x="392" y="380" width="9" height="11" fill="#ff2e88"/><rect x="345" y="430" width="9" height="11" fill="#00e5ff"/>
+            <rect x="555" y="330" width="8" height="10" fill="#ff2e88"/><rect x="580" y="370" width="8" height="10" fill="#00e5ff"/>
+            <rect x="600" y="420" width="8" height="10" fill="#f5e942"/><rect x="60" y="390" width="7" height="9" fill="#00e5ff"/>
+            <rect x="85" y="430" width="7" height="9" fill="#ff2e88"/><rect x="460" y="380" width="8" height="10" fill="#f5e942"/>
+            <rect x="482" y="420" width="8" height="10" fill="#00e5ff"/><rect x="660" y="410" width="8" height="10" fill="#ff2e88"/>
+            <rect x="756" y="360" width="8" height="10" fill="#00e5ff"/>
+          </g>
+          <rect x="330" y="180" width="80" height="26" rx="4" fill="none" stroke="#00e5ff" stroke-width="2.5" opacity="0.9"/>
+          <rect x="540" y="230" width="60" height="20" rx="4" fill="none" stroke="#ff2e88" stroke-width="2.5" opacity="0.9"/>
+          <g transform="translate(700,720)">
+            <rect width="800" height="180" x="-700" fill="url(#wnGrid)" opacity="0.25"/>
+          </g>
+          <g stroke="#ff2e88" stroke-width="1.5" opacity="0.5">
+            <line x1="0" y1="740" x2="800" y2="740"/><line x1="0" y1="780" x2="800" y2="780"/>
+            <line x1="0" y1="830" x2="800" y2="830"/><line x1="0" y1="890" x2="800" y2="890"/>
+            <line x1="400" y1="700" x2="400" y2="900"/><line x1="240" y1="700" x2="120" y2="900"/>
+            <line x1="560" y1="700" x2="680" y2="900"/><line x1="90" y1="700" x2="-160" y2="900"/><line x1="710" y1="700" x2="960" y2="900"/>
+          </g>
+        </svg>
+        <div class="panel-scrim" aria-hidden="true"></div>
+        <div class="panel-content">
+          <span class="panel-year">2077</span>
+          <h3 class="panel-title">Night City</h3>
+          <p class="panel-text">A city that eats dreamers for breakfast and sells the leftovers as ads. Chrome up, jack in, and carve your legend into the megabuildings — because in Night City, you either make history or become a warning.</p>
+          <ul class="panel-list">
+            <li>Cyberware builds without limits</li>
+            <li>Braindance, gigs &amp; street cred</li>
+            <li>A skyline that never sleeps</li>
+          </ul>
+          <span class="panel-tag">CYBERPUNK 2077</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════════ LEGENDS (GAMES) ══════════════ -->
+  <section class="legends" id="legends">
+    <div class="section-head reveal">
+      <p class="section-eyebrow">THE CANON</p>
+      <h2 class="section-title">The Legends<span class="dot">.</span></h2>
+      <p class="section-sub">Two masterpieces, a century and a half apart — rated by the Dust &amp; Chrome posse.</p>
+    </div>
+
+    <div class="legends-grid">
+      <article class="game-card tilt reveal" data-hover>
+        <div class="gc-head">
+          <div>
+            <span class="gc-badge badge-west">OUTLAW PICK</span>
+            <h3 class="gc-title">Red Dead Redemption&nbsp;2</h3>
+            <p class="gc-meta">Rockstar Games — 2018</p>
+          </div>
+          <span class="gc-score" data-count="97">0</span>
+        </div>
+        <p class="gc-desc">America, 1899. A flawed gang, a doomed dream, and the most alive open world ever built. Slow like a sunrise — and just as unforgettable.</p>
+        <div class="gc-stats">
+          <div class="gc-stat"><span class="gs-label">Story</span><div class="gs-track"><div class="gs-fill" style="--w:98%"></div></div><span class="gs-num">98</span></div>
+          <div class="gc-stat"><span class="gs-label">Open World</span><div class="gs-track"><div class="gs-fill" style="--w:99%"></div></div><span class="gs-num">99</span></div>
+          <div class="gc-stat"><span class="gs-label">Immersion</span><div class="gs-track"><div class="gs-fill" style="--w:100%"></div></div><span class="gs-num">100</span></div>
+          <div class="gc-stat"><span class="gs-label">Gunslinging</span><div class="gs-track"><div class="gs-fill" style="--w:92%"></div></div><span class="gs-num">92</span></div>
+        </div>
+        <div class="gc-foot">
+          <span class="gc-quote">"We're thieves in a world that don't want us no more."</span>
+        </div>
+      </article>
+
+      <article class="game-card tilt reveal" data-hover>
+        <div class="gc-head">
+          <div>
+            <span class="gc-badge badge-cyber">NETRUNNER PICK</span>
+            <h3 class="gc-title">Cyberpunk&nbsp;2077</h3>
+            <p class="gc-meta">CD PROJEKT RED — 2020</p>
+          </div>
+          <span class="gc-score" data-count="94">0</span>
+        </div>
+        <p class="gc-desc">Night City, 2077. A merc with a ghost in their head and a countdown in their veins. After Phantom Liberty and Update 2.x, it's the redemption arc of the decade.</p>
+        <div class="gc-stats">
+          <div class="gc-stat"><span class="gs-label">Story</span><div class="gs-track"><div class="gs-fill" style="--w:95%"></div></div><span class="gs-num">95</span></div>
+          <div class="gc-stat"><span class="gs-label">Open World</span><div class="gs-track"><div class="gs-fill" style="--w:93%"></div></div><span class="gs-num">93</span></div>
+          <div class="gc-stat"><span class="gs-label">Immersion</span><div class="gs-track"><div class="gs-fill" style="--w:96%"></div></div><span class="gs-num">96</span></div>
+          <div class="gc-stat"><span class="gs-label">Gunplay</span><div class="gs-track"><div class="gs-fill" style="--w:91%"></div></div><span class="gs-num">91</span></div>
+        </div>
+        <div class="gc-foot">
+          <span class="gc-quote">"Wake up, samurai. We have a city to burn."</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="legends-chips reveal">
+      <span class="chip-label">If you loved these, ride on to:</span>
+      <span class="chip" data-hover>Ghost of Tsushima</span>
+      <span class="chip" data-hover>Deus Ex</span>
+      <span class="chip" data-hover>GTA V</span>
+      <span class="chip" data-hover>Deathloop</span>
+      <span class="chip" data-hover>Fallout: New Vegas</span>
+    </div>
+  </section>
+
+  <!-- ══════════════ GALLERY ══════════════ -->
+  <section class="gallery" id="gallery">
+    <div class="section-head reveal">
+      <p class="section-eyebrow">FAN ART BOUNTY BOARD</p>
+      <h2 class="section-title">The Gallery<span class="dot">.</span></h2>
+      <p class="section-sub">Original posters from the community — half gunpowder, half neon.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <figure class="tile reveal" data-hover>
+        <svg viewBox="0 0 300 400" aria-hidden="true">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b130b"/><stop offset="1" stop-color="#e08b3a"/></linearGradient></defs>
+          <rect width="300" height="400" fill="url(#g1)"/>
+          <circle cx="150" cy="210" r="80" fill="#ffc061"/>
+          <path d="M0,400 L0,290 L60,290 L80,250 L150,250 L170,290 L300,290 L300,400 Z" fill="#57281470"/>
+          <path d="M0,400 L0,330 C80,318 160,300 240,316 L300,330 L300,400 Z" fill="#26100a"/>
+          <text x="150" y="66" text-anchor="middle" font-family="Rye, serif" font-size="30" fill="#f2e0c2">HIGH NOON</text>
+        </svg>
+        <figcaption><span>High Noon</span><em>by @tumbleweed_kid</em></figcaption>
+      </figure>
+
+      <figure class="tile reveal" data-hover>
+        <svg viewBox="0 0 300 400" aria-hidden="true">
+          <rect width="300" height="400" fill="#07080f"/>
+          <g fill="#0d1226">
+            <rect x="20" y="120" width="40" height="200"/><rect x="70" y="80" width="55" height="240"/>
+            <rect x="135" y="140" width="38" height="180"/><rect x="183" y="60" width="60" height="260"/><rect x="253" y="110" width="35" height="210"/>
+          </g>
+          <g><rect x="82" y="100" width="6" height="8" fill="#00e5ff"/><rect x="100" y="130" width="6" height="8" fill="#ff2e88"/><rect x="195" y="84" width="7" height="9" fill="#f5e942"/><rect x="215" y="120" width="7" height="9" fill="#00e5ff"/><rect x="230" y="160" width="7" height="9" fill="#ff2e88"/><rect x="30" y="150" width="6" height="7" fill="#f5e942"/></g>
+          <g stroke="#ff2e88" stroke-width="1.4" opacity="0.6"><line x1="0" y1="336" x2="300" y2="336"/><line x1="0" y1="356" x2="300" y2="356"/><line x1="0" y1="380" x2="300" y2="380"/><line x1="150" y1="320" x2="150" y2="400"/><line x1="80" y1="320" x2="20" y2="400"/><line x1="220" y1="320" x2="280" y2="400"/></g>
+          <text x="150" y="46" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="700" font-size="24" fill="#00e5ff" letter-spacing="4">NIGHT DRIVE</text>
+        </svg>
+        <figcaption><span>Night Drive</span><em>by @choomba_v</em></figcaption>
+      </figure>
+
+      <figure class="tile reveal" data-hover>
+        <svg viewBox="0 0 300 400" aria-hidden="true">
+          <rect width="300" height="400" fill="#e8d8b4"/>
+          <rect x="14" y="14" width="272" height="372" fill="none" stroke="#4a2e14" stroke-width="4"/>
+          <rect x="24" y="24" width="252" height="352" fill="none" stroke="#4a2e14" stroke-width="1.5"/>
+          <text x="150" y="98" text-anchor="middle" font-family="Rye, serif" font-size="44" fill="#3c2410">WANTED</text>
+          <text x="150" y="140" text-anchor="middle" font-family="Crimson Pro, serif" font-size="17" letter-spacing="3" fill="#4a2e14">DEAD OR ALIVE</text>
+          <circle cx="150" cy="228" r="56" fill="none" stroke="#4a2e14" stroke-width="3"/>
+          <circle cx="150" cy="216" r="18" fill="#4a2e14"/>
+          <path d="M116,262 Q150,286 184,262 L184,272 Q150,296 116,272 Z" fill="#4a2e14"/>
+          <rect x="118" y="196" width="64" height="6" rx="3" fill="#4a2e14"/>
+          <path d="M132,196 C136,180 164,180 168,196 Z" fill="#4a2e14"/>
+          <text x="150" y="330" text-anchor="middle" font-family="Rye, serif" font-size="34" fill="#7c1f12">$5,000</text>
+          <text x="150" y="360" text-anchor="middle" font-family="Crimson Pro, serif" font-size="13" letter-spacing="2" fill="#4a2e14">LAST SEEN RIDING EAST</text>
+        </svg>
+        <figcaption><span>The Bounty</span><em>by @pinkerton_hater</em></figcaption>
+      </figure>
+
+      <figure class="tile reveal" data-hover>
+        <svg viewBox="0 0 300 400" aria-hidden="true">
+          <rect width="300" height="400" fill="#05060d"/>
+          <g font-family="Orbitron, sans-serif" font-weight="900" text-anchor="middle">
+            <text x="152" y="180" font-size="40" fill="#ff2e88" opacity="0.8">ジャック</text>
+            <text x="148" y="176" font-size="40" fill="#00e5ff" opacity="0.8">ジャック</text>
+            <text x="150" y="178" font-size="40" fill="#e8ecf8">ジャック</text>
+            <text x="150" y="240" font-size="26" fill="#f5e942" letter-spacing="6">JACK IN</text>
+          </g>
+          <g stroke="#00e5ff" stroke-width="2" opacity="0.7"><line x1="40" y1="60" x2="120" y2="60"/><line x1="40" y1="60" x2="40" y2="120"/><line x1="260" y1="340" x2="180" y2="340"/><line x1="260" y1="340" x2="260" y2="280"/></g>
+          <rect x="60" y="300" width="180" height="3" fill="#ff2e88" opacity="0.65"/>
+          <rect x="90" y="310" width="120" height="2" fill="#00e5ff" opacity="0.5"/>
+        </svg>
+        <figcaption><span>Jack In</span><em>by @silverhand_stan</em></figcaption>
+      </figure>
+
+      <figure class="tile reveal" data-hover>
+        <svg viewBox="0 0 300 400" aria-hidden="true">
+          <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0c06"/><stop offset="1" stop-color="#93401b"/></linearGradient></defs>
+          <rect width="300" height="400" fill="url(#g5)"/>
+          <g stroke="#f2e0c2" stroke-width="3" fill="none" opacity="0.9">
+            <line x1="150" y1="150" x2="60" y2="400"/><line x1="150" y1="150" x2="240" y2="400"/>
+            <line x1="118" y1="240" x2="182" y2="240"/><line x1="100" y1="290" x2="200" y2="290"/><line x1="80" y1="345" x2="220" y2="345"/>
+          </g>
+          <circle cx="150" cy="118" r="46" fill="#ffc061"/>
+          <text x="150" y="52" text-anchor="middle" font-family="Rye, serif" font-size="24" fill="#f2e0c2">LAST TRAIN</text>
+        </svg>
+        <figcaption><span>Last Train West</span><em>by @marston_jr</em></figcaption>
+      </figure>
+
+      <figure class="tile reveal" data-hover>
+        <svg viewBox="0 0 300 400" aria-hidden="true">
+          <rect width="300" height="400" fill="#070810"/>
+          <g font-family="Orbitron, sans-serif" font-weight="700">
+            <rect x="48" y="50" width="66" height="180" rx="6" fill="none" stroke="#ff2e88" stroke-width="3"/>
+            <text x="81" y="92" text-anchor="middle" font-size="26" fill="#ff2e88">N</text><text x="81" y="130" text-anchor="middle" font-size="26" fill="#ff2e88">E</text>
+            <text x="81" y="168" text-anchor="middle" font-size="26" fill="#ff2e88">O</text><text x="81" y="206" text-anchor="middle" font-size="26" fill="#ff2e88">N</text>
+            <rect x="186" y="90" width="66" height="182" rx="6" fill="none" stroke="#00e5ff" stroke-width="3"/>
+            <text x="219" y="132" text-anchor="middle" font-size="26" fill="#00e5ff">R</text><text x="219" y="170" text-anchor="middle" font-size="26" fill="#00e5ff">A</text>
+            <text x="219" y="208" text-anchor="middle" font-size="26" fill="#00e5ff">I</text><text x="219" y="246" text-anchor="middle" font-size="26" fill="#00e5ff">N</text>
+          </g>
+          <g opacity="0.55">
+            <rect x="48" y="310" width="66" height="60" rx="6" fill="#ff2e88" opacity="0.14"/>
+            <rect x="186" y="310" width="66" height="60" rx="6" fill="#00e5ff" opacity="0.14"/>
+            <line x1="30" y1="300" x2="24" y2="340" stroke="#8b93ad" stroke-width="1.4"/><line x1="150" y1="290" x2="144" y2="336" stroke="#8b93ad" stroke-width="1.4"/>
+            <line x1="270" y1="296" x2="264" y2="342" stroke="#8b93ad" stroke-width="1.4"/><line x1="100" y1="310" x2="95" y2="352" stroke="#8b93ad" stroke-width="1.4"/>
+            <line x1="220" y1="306" x2="215" y2="350" stroke="#8b93ad" stroke-width="1.4"/>
+          </g>
+        </svg>
+        <figcaption><span>Neon Rain</span><em>by @afterlife_regular</em></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ══════════════ DISPATCH (NEWS) ══════════════ -->
+  <section class="dispatch" id="dispatch">
+    <div class="section-head reveal">
+      <p class="section-eyebrow">FRESH OFF THE TELEGRAPH / DATASTREAM</p>
+      <h2 class="section-title">The Dispatch<span class="dot">.</span></h2>
+    </div>
+
+    <div class="dispatch-grid">
+      <article class="post reveal" data-hover>
+        <div class="post-top"><span class="post-tag tag-west">Frontier</span><time datetime="2026-07-12">JUL 12, 2026</time></div>
+        <h3 class="post-title">Patch notes from the saloon: the RDR2 roleplay servers keeping 1899 alive</h3>
+        <p class="post-excerpt">Eight years on, the frontier refuses to die. We rode through the biggest RP communities to find where the campfire still burns brightest.</p>
+        <span class="post-more">Read more <i>→</i></span>
+      </article>
+
+      <article class="post reveal" data-hover>
+        <div class="post-top"><span class="post-tag tag-cyber">Night City</span><time datetime="2026-07-08">JUL 08, 2026</time></div>
+        <h3 class="post-title">Chrome on a budget: our favorite Cyberpunk 2077 builds after Update 2.x</h3>
+        <p class="post-excerpt">You don't need every eddie in Night City to go full legend. Three builds — netrunner, solo, and a cursed shotgun-sandevistan hybrid — tested so you don't flatline.</p>
+        <span class="post-more">Read more <i>→</i></span>
+      </article>
+
+      <article class="post reveal" data-hover>
+        <div class="post-top"><span class="post-tag tag-editorial">Editorial</span><time datetime="2026-07-01">JUL 01, 2026</time></div>
+        <h3 class="post-title">From Van der Linde to V: why we can't quit doomed protagonists</h3>
+        <p class="post-excerpt">Arthur is dying. V is dying. And somehow both games make the countdown feel like the most alive we've ever been in an open world. An essay on borrowed time.</p>
+        <span class="post-more">Read more <i>→</i></span>
+      </article>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">DUST<span class="amp">&amp;</span>CHROME</span>
+        <p>A fan-made campfire for two of the greatest open worlds ever built. Saddle up or jack in — either way, you're home.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Trails</h4>
+        <a href="#worlds" data-hover>Two Worlds</a>
+        <a href="#legends" data-hover>The Legends</a>
+        <a href="#gallery" data-hover>Gallery</a>
+        <a href="#dispatch" data-hover>Dispatch</a>
+      </div>
+      <div class="footer-col">
+        <h4>Outposts</h4>
+        <a href="#" data-hover>Discord (soon)</a>
+        <a href="#" data-hover>YouTube (soon)</a>
+        <a href="#" data-hover>Twitch (soon)</a>
+      </div>
+      <div class="footer-news">
+        <h4>Join the posse</h4>
+        <p>One dispatch a month. No spam, no corpo tracking.</p>
+        <form class="news-form" id="newsForm">
+          <input type="email" placeholder="you@campfire.net" aria-label="Email address" required>
+          <button type="submit" class="btn btn-primary" data-hover><span>Ride with us</span></button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Dust &amp; Chrome is an unofficial fan project. Red Dead Redemption 2 © Rockstar Games. Cyberpunk 2077 © CD PROJEKT RED. No assets from either game are used — all artwork here is original.</p>
+      <p class="footer-sig">Built with dust, chrome &amp; too much coffee — 2026</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
